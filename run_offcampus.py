@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Iterable
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -97,7 +97,16 @@ def rank_candidates(job_description: str, candidates: pd.DataFrame, weights: Ran
 
 
 if __name__ == "__main__":
-    job_description = "Senior machine learning engineer for talent intelligence platform. Build semantic matching, ranking, and decision support systems. 5+ years experience in NLP, retrieval, or recommendation systems. Strong Python, scikit-learn, data pipelines, and production deployment."
+    job_description = (
+        "Senior Machine Learning Engineer — Talent Intelligence Platform. "
+        "You will design and implement semantic matching and ranking components for candidate discovery, "
+        "build reproducible data pipelines, own model evaluation and monitoring, and help ship production-ready services. "
+        "Responsibilities include: architecting retrieval and ranking flows, iterating on features and signals, "
+        "and collaborating with product and infra teams to deploy models.\n\n"
+        "Qualifications: 5+ years experience in NLP, information retrieval, recommender systems, or related fields. "
+        "Strong Python and ML engineering skills, familiarity with scikit-learn and modern embedding approaches, "
+        "experience with data pipelines and production deployment, and good software engineering practices."
+    )
 
     candidates = pd.DataFrame(
         [
@@ -134,6 +143,39 @@ if __name__ == "__main__":
                 "months_since_last_activity": 0.5,
                 "activity_score": 85.0,
             },
+            {
+                "candidate_id": "C-104",
+                "headline": "Research engineer — NLP & embeddings",
+                "summary": "Developed sentence-transformer pipelines and productionized embedding search for retrieval tasks.",
+                "skills": "python, pytorch, sentence-transformers, faiss, nlp, embeddings",
+                "career_history": "4 years building retrieval systems and embedding infra",
+                "activity_notes": "active contributor to open-source repos",
+                "years_experience": 4.0,
+                "months_since_last_activity": 3.0,
+                "activity_score": 88.0,
+            },
+            {
+                "candidate_id": "C-105",
+                "headline": "ML Infrastructure Engineer",
+                "summary": "Led MLOps initiatives: CI/CD for models, monitoring, and scalable feature stores.",
+                "skills": "mlops, kubernetes, airflow, data pipelines, python",
+                "career_history": "8 years across infra and ML platforms",
+                "activity_notes": "recent talks at meetups",
+                "years_experience": 8.0,
+                "months_since_last_activity": 6.0,
+                "activity_score": 75.0,
+            },
+            {
+                "candidate_id": "C-106",
+                "headline": "Early-career ML Engineer",
+                "summary": "Worked on model prototyping, evaluation, and production handoffs in startup settings.",
+                "skills": "python, pandas, scikit-learn, experimentation",
+                "career_history": "2 years as ML engineer at startups",
+                "activity_notes": "recently completed online specialization in NLP",
+                "years_experience": 2.0,
+                "months_since_last_activity": 0.2,
+                "activity_score": 95.0,
+            },
         ]
     )
 
@@ -149,4 +191,15 @@ if __name__ == "__main__":
             "activity_score_norm",
         ]
     ]
+
+    out_dir = Path("outputs")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = out_dir / "ranked_shortlist.csv"
+    json_path = out_dir / "ranked_shortlist.json"
+
+    output.to_csv(csv_path, index=False)
+    output.to_json(json_path, orient="records", indent=2)
+
+    print(f"Saved CSV: {csv_path}")
+    print(f"Saved JSON: {json_path}")
     print(output.to_string(index=False))
